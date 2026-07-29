@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+.venv/
+apps/api/uploads/
+.env
+apps/*/.env.local
+*.log
