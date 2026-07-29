@@ -21,10 +21,15 @@ def test_avatar_to_tryon_lifecycle() -> None:
     avatar_id = create_avatar()
     job = client.post(f"/avatars/{avatar_id}/generate-3d", headers=HEADERS)
     assert job.status_code == 202
-    assert client.get(f"/jobs/{job.json()['id']}", headers=HEADERS).status_code == 200
+    avatar_result = client.get(f"/jobs/{job.json()['id']}", headers=HEADERS)
+    assert avatar_result.status_code == 200
+    assert avatar_result.json()["status"] == "succeeded"
     try_on = client.post("/try-ons", headers=HEADERS, json={"avatar_id": avatar_id, "garment_id": "linen-shirt"})
     assert try_on.status_code == 202
     assert try_on.json()["kind"] == "try_on"
+    try_on_result = client.get(f"/jobs/{try_on.json()['id']}", headers=HEADERS)
+    assert try_on_result.json()["status"] == "succeeded"
+    assert try_on_result.json()["resultUrl"].startswith("http://localhost:8000/files/")
 
 
 def test_avatar_cannot_be_read_by_another_user() -> None:

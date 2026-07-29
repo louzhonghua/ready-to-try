@@ -13,6 +13,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@ready-to-try/contracts": "*",
+    "drizzle-orm": "0.45.2",
     "lucide-react": "^0.468.0",
     "next": "^16.2.12",
     "react": "19.2.6",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "5.20260729.1",
     "@opennextjs/cloudflare": "^1.20.2",
     "@tailwindcss/postcss": "^4.1.18",
     "@testing-library/jest-dom": "^6.9.1",
@@ -31,6 +33,7 @@
     "@types/three": "^0.183.1",
     "@vitejs/plugin-react": "6.0.2",
     "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
     "jsdom": "^27.4.0",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.7.2",

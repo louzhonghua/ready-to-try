@@ -16,8 +16,8 @@ app.mount("/files", StaticFiles(directory=settings.upload_dir), name="files")
 
 repo = MemoryRepository()
 storage = create_storage(settings)
-avatar_provider = create_avatar_provider(settings.avatar_provider)
-tryon_provider = create_tryon_provider(settings.tryon_provider)
+avatar_provider = create_avatar_provider(settings)
+tryon_provider = create_tryon_provider(settings)
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 
